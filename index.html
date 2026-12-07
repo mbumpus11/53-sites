@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>5/3 Sites</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="5/3 Sites">
+<meta name="application-name" content="5/3 Sites">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0f1512">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1512; overflow: hidden; }
+  #wrap {
+    position: fixed; inset: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  iframe { border: 0; width: 100%; height: 100%; display: block; background: #0f1512; }
+  #tip {
+    position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 12px); z-index: 2;
+    display: none; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px;
+    background: rgba(30, 38, 35, .97); color: #f4f7f5; border: 1px solid rgba(255,255,255,.14);
+    font: 15px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.4);
+  }
+  #tip.on { display: flex; }
+  #tip span { flex: 1; }
+  #tip button { flex: none; height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: rgba(255,255,255,.12); color: inherit; font: inherit; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <iframe id="app" title="5/3 Sites" allow="geolocation; clipboard-write"
+    src="https://script.google.com/macros/s/AKfycbxjNBTJc0fNLM1xVHjVP8osQ4o4b82iBbgNOFfB7D7Y-oW-LwipooZqxd1HUx_-Fuo1/exec"></iframe>
+</div>
+<div id="tip" role="status"><span id="tip-t"></span><button type="button" id="tip-x">OK</button></div>
+<script>
+  // When opened in a normal browser tab, explain how to install it full-screen.
+  (function () {
+    var standalone = window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    var seen = false;
+    try { seen = localStorage.getItem('53sites:tip') === '1'; } catch (e) {}
+    if (standalone || seen) return;
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    document.getElementById('tip-t').textContent = ios
+      ? 'For full screen, open this in Safari, tap Share, then Add to Home Screen.'
+      : 'For full screen, open the browser menu (⋮) and tap Add to Home screen or Install.';
+    document.getElementById('tip').classList.add('on');
+    document.getElementById('tip-x').onclick = function () {
+      document.getElementById('tip').classList.remove('on');
+      try { localStorage.setItem('53sites:tip', '1'); } catch (e) {}
+    };
+  })();
+</script>
+</body>
+</html>
