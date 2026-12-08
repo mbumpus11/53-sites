@@ -34,9 +34,29 @@
 </head>
 <body>
 <div id="wrap">
-  <iframe id="app" title="5/3 Sites" allow="geolocation; clipboard-write"
-    src="https://script.google.com/macros/s/AKfycbxjNBTJc0fNLM1xVHjVP8osQ4o4b82iBbgNOFfB7D7Y-oW-LwipooZqxd1HUx_-Fuo1/exec"></iframe>
+  <iframe id="app" title="5/3 Sites" allow="geolocation; clipboard-write"></iframe>
 </div>
+<script>
+  // The app runs inside Google's frames, where iPhones forget saved data between launches.
+  // This page (the home-screen app itself) remembers the passcode and hands it to the app.
+  (function () {
+    var APP = 'https://script.google.com/macros/s/AKfycbxjNBTJc0fNLM1xVHjVP8osQ4o4b82iBbgNOFfB7D7Y-oW-LwipooZqxd1HUx_-Fuo1/exec';
+    var KEY = '53sites:k';
+    var k = '';
+    try { k = localStorage.getItem(KEY) || ''; } catch (e) {}
+    document.getElementById('app').src = APP + (k ? '?k=' + encodeURIComponent(k) : '');
+    window.addEventListener('message', function (ev) {
+      var host = '';
+      try { host = new URL(ev.origin).hostname; } catch (e) { return; }
+      if (!/(^|\.)googleusercontent\.com$/.test(host)) return;
+      var d = ev.data;
+      if (!d || d.type !== '53sites:code' || typeof d.code !== 'string') return;
+      try {
+        if (d.code) localStorage.setItem(KEY, d.code); else localStorage.removeItem(KEY);
+      } catch (e) {}
+    });
+  })();
+</script>
 <div id="tip" role="status"><span id="tip-t"></span><button type="button" id="tip-x">OK</button></div>
 <script>
   // When opened in a normal browser tab, explain how to install it full-screen.
